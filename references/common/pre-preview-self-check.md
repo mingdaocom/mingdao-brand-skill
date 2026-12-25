@@ -76,21 +76,25 @@
 
 **不通过判定**：Logo 与当前品牌不匹配；Logo 宽度不是套公式算出来的；高度手动指定导致比例失真；用了非官方文件或改成了允许范围外的颜色；四周留白不足。
 
-## 7. 图标（`references/common/material-symbols.md`）
+## 7. 图标（`references/common/brand-capability-icons.md` & `references/common/material-symbols.md`）
 
+- 画面出现明道云 / HAP / HDP 核心产品能力图标时，是否来自 `assets/common/icons/brand-capabilities/manifest.json` 白名单（44 枚核心能力 / 含 `mingo-flamingo-1x1` 变体），且未夹带第三方商标或已移除项（如 `skills-package`、`code-dev`）。
+- 内联产品能力 SVG 或火烈鸟 PNG 是否带 `data-brand-icon="<id>"` 属性，且单色图沿用 `currentColor`、`mingo-wordmark` 保持 `2.57:1` 且仅置于浅底、`mingo-flamingo-1x1` 保持 1:1 原色。
 - 画面出现通用图标时，是否只使用本地 Material Symbols Outlined，且图标名存在于 `assets/common/icons/material-symbols/codepoints.txt`。
 - HTML 是否从本地 WOFF2 或内嵌 data URI 加载字体，没有使用 Google Fonts CDN；图标是否保留 `material-symbols-outlined` 类、`data-material-symbol` 属性和合法 ligature 名。
 - 是否统一使用 `FILL=0`、`wght=400`、`GRAD=0`、`opsz=24`；只有明确表达选中/开启状态时才把 `FILL` 改成 1。
 - 是否已经执行资产校验与交付物校验：
 
 ```bash
+python3 scripts/common/brand_icons.py verify-assets
+python3 scripts/common/brand_icons.py validate output.html
 python scripts/common/material_symbols.py verify-assets
 python scripts/common/material_symbols.py validate output.html --require-icons
 ```
 
-没有通用图标时，本项记录“不适用”，并去掉 `--require-icons` 运行校验；不得为了通过检查而添加无意义图标。Logo、二维码、照片、品牌插画和数据图表不按通用图标处理。
+如未使用核心产品能力图标则无需为 `brand_icons.py validate` 加 `--require-icons`；没有通用图标时，本项记录“不适用”，并去掉 `--require-icons` 运行校验；不得为了通过检查而添加无意义图标。Logo、二维码、照片、品牌插画和数据图表不按通用图标处理。
 
-**不通过判定**：出现其他图标库、Emoji 图标、手绘 SVG 图标或远程图标 CDN；图标名不在白名单；字体未本地加载；参数无理由混用；校验脚本退出码非 0。
+**不通过判定**：出现其他图标库、Emoji 图标、未登记的手绘 SVG 图标或远程图标 CDN；产品能力图标不在 `brand-capabilities` 白名单或 `mingo-wordmark` 比例/底色违规；通用图标名不在白名单；字体未本地加载；参数无理由混用；任一校验脚本退出码非 0。
 
 ---
 

@@ -1,6 +1,8 @@
 # Material Symbols 图标规范
 
-所有明道云 / Nocoly 品牌物料统一使用本地 Google Material Symbols Outlined。Logo、二维码、照片、品牌插画、数据图表不属于“通用图标”，不受本规则替代，但也不能伪装成图标库资源。
+所有明道云 / Nocoly 品牌物料的通用 UI 图标统一使用本地 Google Material Symbols Outlined。Logo、二维码、照片、品牌插画、数据图表不属于“通用图标”，不受本规则替代，但也不能伪装成图标库资源。
+
+> **边界声明**：表达明道云 / HAP / HDP 核心产品能力的官方图标（44 枚，含 Mingo 字标与 1:1 高清火烈鸟 PNG 双变体）归 `references/common/brand-capability-icons.md` 管理，不受本文 Material Symbols 替换；本文仅管箭头、勾选、关闭、提示等通用 UI 图标。
 
 `prototypes/` 下的历史实验稿不是可复用素材，其中可能仍有占位色块或手绘 SVG；不得从该目录复制图标或生成逻辑。
 
