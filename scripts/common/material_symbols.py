@@ -20,6 +20,13 @@ ASSET_DIR = SKILL_ROOT / "assets" / "common" / "icons" / "material-symbols"
 CODEPOINTS_PATH = ASSET_DIR / "codepoints.txt"
 TTF_PATH = ASSET_DIR / "MaterialSymbolsOutlined.ttf"
 SOURCE_PATH = ASSET_DIR / "SOURCE.json"
+BRAND_CAPABILITY_MANIFEST_PATH = (
+    SKILL_ROOT / "assets" / "common" / "icons" / "brand-capabilities" / "manifest.json"
+)
+BRAND_ICON_ATTR_RE = re.compile(
+    r"""data-brand-icon\s*=\s*["']([a-z0-9-]+)["']""",
+    re.IGNORECASE,
+)
 
 TEXT_EXTENSIONS = {
     ".css",
@@ -355,16 +362,57 @@ def validate_pptx(path: Path, icons: dict[str, int]) -> tuple[list[str], int]:
     return errors, icon_count
 
 
+def load_brand_capability_ids() -> set[str]:
+    if not BRAND_CAPABILITY_MANIFEST_PATH.is_file():
+        return set()
+    try:
+        manifest = json.loads(BRAND_CAPABILITY_MANIFEST_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    ids: set[str] = set()
+    for item in manifest.get("icons", []):
+        if item.get("id"):
+            ids.add(str(item["id"]).lower())
+        for variant in item.get("variants", []):
+            if variant.get("id"):
+                ids.add(str(variant["id"]).lower())
+    return ids
+
+
 def validate_text(path: Path, icons: dict[str, int]) -> tuple[list[str], int]:
     try:
         text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         return ([f"{path}: cannot read text ({exc})"], 0)
 
+    brand_ids = load_brand_capability_ids()
     errors: list[str] = []
     for label, pattern in FORBIDDEN_PATTERNS.items():
+        if label == "inline hand-drawn SVG icon":
+            for match in pattern.finditer(text):
+                svg_start = match.end() - len("<svg")
+                svg_tag_end = text.find(">", svg_start)
+                snippet = text[match.start() : (svg_tag_end + 1 if svg_tag_end != -1 else match.end())]
+                brand_match = BRAND_ICON_ATTR_RE.search(snippet)
+                if not brand_match:
+                    errors.append(f"{path}: forbidden icon source detected: {label}")
+                    continue
+                brand_id = brand_match.group(1).lower()
+                if brand_id not in brand_ids:
+                    errors.append(f"{path}: unknown brand capability icon {brand_id!r}")
+            continue
         if pattern.search(text):
             errors.append(f"{path}: forbidden icon source detected: {label}")
+
+    if brand_ids:
+        reported_unknown: set[str] = set()
+        for brand_match in BRAND_ICON_ATTR_RE.finditer(text):
+            brand_id = brand_match.group(1).lower()
+            if brand_id not in brand_ids and brand_id not in reported_unknown:
+                reported_unknown.add(brand_id)
+                msg = f"{path}: unknown brand capability icon {brand_id!r}"
+                if msg not in errors:
+                    errors.append(msg)
 
     names: list[str] = []
     for pattern in ICON_REFERENCE_PATTERNS:
