@@ -45,3 +45,7 @@
 ## 背景色选择
 
 用户没有明确要求时，由 AI 按场合参考 `references/common/design-foundation.md` 1.1 节形成推荐，提供品牌蓝、云灰、墨蓝、纯白四个选项并等待用户确认；文字配色需遵守同节的对比度规则。
+
+## 国内参展标准模板补充
+
+针对明道云国内线下参展产品/伙伴标准易拉宝（800 × 2000 mm 墨蓝无码版，200 mm 模板固化组合标）的脚本与验收规则，见 [exhibition/design.md](../exhibition/design.md) 与 [exhibition/inputs.md](../exhibition/inputs.md)（放大组合标尺寸仅按对应参展版面模板固化，不改动 `references/common/logo.md`）。

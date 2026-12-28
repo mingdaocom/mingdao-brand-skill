@@ -55,3 +55,7 @@ AI 设计稿最终输出到 Figma，展板本身要打印出来，所以画布�
 - Logo 尺寸、安全区和背景版本按 `references/common/logo.md` 计算和选择
 - 时间/地点/主办方等信息可用等宽字体（数字字体栈）保证对齐整齐
 - 多块展板并排陈列时，同一活动的展板须统一背景色和版式逻辑，只替换标题/内容文字
+
+## 国内参展标准模板补充
+
+针对明道云国内线下参展（2 m 宽 × 2.3 / 2.4 / 3 m 高竖版产品展板）的固化版面参数、CMYK 转曲矢量生成脚本与印前校验流程，见 [exhibition/design.md](../exhibition/design.md) 与 [exhibition/inputs.md](../exhibition/inputs.md)（放大组合标尺寸仅按对应参展版面模板固化，不改动 `references/common/logo.md`）。

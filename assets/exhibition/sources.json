@@ -1,0 +1,14 @@
+{
+  "exhibition": {
+    "name": "HAP13-Exhibition-Spec.html",
+    "source_file": "01-明道云HAP13.0展览展示规范.html",
+    "sha256": "c0a79c4c6053cf42c9fc368b92d9b3ab2b8a904325d2ca7991d93405cbaf7fc4",
+    "version_number": 1,
+    "section": "01 主视觉 · 文案（固定，不改写）"
+  },
+  "product": {
+    "name": "Mingdao-HAP13-TriFold-ZH-PRINT-PDFX4.pdf",
+    "source_file": "02-明道云HAP13.0产品三折页-中文印刷稿.pdf",
+    "sha256": "5665c26f0480deba8c2af6547f11d639e22a7637bc60babebfc3af52d3068ebb"
+  }
+}

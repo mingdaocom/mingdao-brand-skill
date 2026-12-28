@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-28",
+  "refs": {
+    "print-brochure": {
+      "path": "references/materials/print/print-brochure.md",
+      "blob": "5e86a87d434a4be288a99ff97e576587a3202590"
+    },
+    "print-rollup-banner": {
+      "path": "references/materials/print/print-rollup-banner.md",
+      "blob": "d9c0fa5b825ae455e00bfcee6d2449a70638a72e"
+    },
+    "print-backdrop-kv": {
+      "path": "references/materials/print/print-backdrop-kv.md",
+      "blob": "53dbe1d47c2ce001fd77abf051c3e7b0f1db9829"
+    },
+    "print-exhibition-board": {
+      "path": "references/materials/print/print-exhibition-board.md",
+      "blob": "2835ebd5b8bc423060438bccac18f114aa403dc7"
+    },
+    "logo": {
+      "path": "references/common/logo.md",
+      "blob": "ae73d74858bcf544bed06e3683d4b30bb9fdafeb"
+    },
+    "generation-checklist-common": {
+      "path": "references/common/generation-checklist-common.md",
+      "blob": "00a003e351b114f346db4674dd10683712e720d6"
+    },
+    "pre-preview-self-check": {
+      "path": "references/common/pre-preview-self-check.md",
+      "blob": "7e91365732036a031e17400f985fc7ef4fce3826"
+    },
+    "grid-system": {
+      "path": "references/common/grid-system.md",
+      "blob": "6c955a6eec53ee7616d189418d6d8ab1396b2213"
+    },
+    "QR-code": {
+      "path": "references/common/QR-code.md",
+      "blob": "a205af53c2d6be8aafa5a1f93b9a3e3fdebdef5a"
+    },
+    "design-foundation": {
+      "path": "references/common/design-foundation.md",
+      "blob": "12a46fa6c3b5eda1d1684df27c5ba10a491ef1a9"
+    },
+    "mingdao": {
+      "path": "references/brands/mingdao.md",
+      "blob": "268b04d1a11ab7794024e6cce622f3f437d83637"
+    },
+    "明道云&HAP.svg": {
+      "path": "assets/common/logos/子产品 logo/明道云&HAP.svg",
+      "blob": "bd5d3805c8f370c69dbf4af10f5f16dc6f084a02"
+    },
+    "明道云&HAP_dark.svg": {
+      "path": "assets/common/logos/子产品 logo/明道云&HAP_dark.svg",
+      "blob": "fc23c1787f353bd2169317d5a0e513836272660d"
+    },
+    "typography-fit-to-canvas": {
+      "path": "references/common/typography-fit-to-canvas.md",
+      "blob": "d0a9c7786eaafa6c55b37309aae9939807112a66"
+    },
+    "material-symbols": {
+      "path": "references/common/material-symbols.md",
+      "blob": "9fafdd57f6e6946d9004e029f43da4cd2a05bd4e"
+    },
+    "mingdao.svg": {
+      "path": "assets/common/logos/mingdao.svg",
+      "blob": "ca37bd2aa795034dc67f08e18ac191d62f862924"
+    }
+  },
+  "common": [
+    "mingdao",
+    "design-foundation",
+    "logo",
+    "grid-system",
+    "generation-checklist-common",
+    "pre-preview-self-check",
+    "typography-fit-to-canvas",
+    "material-symbols"
+  ],
+  "categories": [
+    {
+      "title": "展板与背景板",
+      "kinds": [
+        "board",
+        "backdrop"
+      ],
+      "rules": [
+        "print-exhibition-board",
+        "print-backdrop-kv"
+      ],
+      "criteria": "硬质展板按 300 dpi，默认零出血。喷绘背景墙按 72 dpi，四边各留 30 mm。两类均按实物比例换算设计画布。",
+      "project": "国内直客产品展板。只做 2 米宽、2.3 / 2.4 / 3 米高的竖版。左上反白组合标按对应参展版面模板固化（不作为跨物料通用标准）：2.3、2.4 米高取 80 设计像素（约 426.7 mm），3 米高取 88 设计像素（约 469.3 mm）。",
+      "prompt": "做一张 2 × 2.4 米墨蓝产品展板，下方有 1 米展台。附遮挡示意。"
+    },
+    {
+      "title": "易拉宝",
+      "kinds": [
+        "rollup"
+      ],
+      "rules": [
+        "print-rollup-banner"
+      ],
+      "criteria": "官方设计画布为 800 × 2000 px。按厂商模板核定上下夹持与出血，印刷参考 150–200 dpi。",
+      "project": "标准 800 × 2000 mm，墨蓝无码，组合标实宽 200 mm（按参展易拉宝模板固化，不作为跨物料通用标准），两行说明间留 16 px。伙伴版右上放计划名，居中断行处去掉逗号。",
+      "prompt": "按 80 × 200 厘米做一张墨蓝产品易拉宝，另出伙伴版。"
+    },
+    {
+      "title": "单面广告与产品三折页",
+      "kinds": [
+        "fold",
+        "advert"
+      ],
+      "rules": [
+        "design-foundation",
+        "grid-system",
+        "QR-code"
+      ],
+      "criteria": "核对品牌色、标志、信息层级和扫码静区。官网手册是 A5 十二页，另有规格。",
+      "project": "会刊采用香港 A02，墨蓝底反白标，顶部组合标实宽 48 mm（按参展广告模板固化，不作为跨物料通用标准）。官方 02 产品三折页输出未改动的官方原件。",
+      "prompt": "产品和伙伴各出一张 A4 单面会刊广告，另附产品三折页印刷原件。"
+    },
+    {
+      "title": "配套小物料",
+      "kinds": [
+        "interaction",
+        "table",
+        "counter",
+        "fascia"
+      ],
+      "rules": [
+        "QR-code",
+        "logo"
+      ],
+      "criteria": "室内扫码按距离 ÷ 8 估算码体边长。只留一层白色静区，出片前核对链接并实扫。",
+      "project": "以下放大尺寸均为对应参展版面模板固化值（不作为跨物料通用标准）：A5 产品与伙伴桌牌顶部反白标 48 mm，A4 扫码登记桌牌 68 mm，800 × 900 mm 竖版贴面约 201.5 mm，3 m 楣板约 577.8 mm。活动登记单独用码，未给地址先留贴码位。",
+      "prompt": "做 A4 扫码登记互动桌牌，先预留贴码位。另做一张{主题} A5 桌牌，核对扫码去向。"
+    }
+  ],
+  "baseline_branch": "main",
+  "baseline_commit": "86101b3f4cb8bd5aba99a4474bed4fce8fff3ba2"
+}
