@@ -43,14 +43,15 @@ description: "明道云/Nocoly 市场部物料与国际化文档设计规范，�
 9. **PPT 请求**始终先读取 `references/materials/ppt/workflow.md`；进入页面设计和生成时先读取 `references/materials/ppt/masters.md` 选择结构布局并独立确定背景样式，再读取 `references/materials/ppt/layouts.md` 分配一级区域，并依次读取 `references/common/component-system.md`、`references/materials/ppt/components.md` 与 `references/materials/ppt/styles.md`，先判断组件语义与几何，再应用 PPT 视觉样式；生成 PPTX 时同时产生内部布局数据并运行 `node scripts/ppt/layout_qa.mjs validate <layout-audit.json>`，通过后才能读取并执行 `references/materials/ppt/export-qa.md` 的图片验收。
 10. **白皮书请求**读取 `references/materials/whitepaper/layouts.md`，使用其中的 A4 页面骨架、mm / pt 默认值、标题节奏、分页与表格规则。首版不读取或假定存在白皮书组件适配层；HTML、DOCX 只能作为中间实现，必须生成最终 PDF，并逐页渲染检查后再交给用户确认。
 11. **Word / DOCX、国际化或多语言文档请求**读取 `references/common/document-heading-numbering.md`。默认关闭章节编号并使用 Heading 1–4 语义层级；只有引用、定位或顺序执行确有需要时才启用编号，启用后统一使用阿拉伯十进制多级编号。白皮书、规范、协议和其他长文档也执行此规则。
+12. **国内线下参展物料**读取 `references/materials/exhibition/design.md` 或 `catalog.md`，复用主库 Logo、Material Symbols 与 `assets/common/fonts/nocoly/NotoSansSC-VF.ttf`（无苹方时动态实例化 400/700 至临时目录）。参展模板中的放大组合标尺寸仅按各自版面模板固化，不作为跨物料通用标准，不改动 `references/common/logo.md`；官方产品三折页（02）原样复用，不改动原件。
 
 ### 目录边界
 
 - `references/common/`：放至少两类物料、且两个品牌都共用的设计基础、组件语义、文档标题层级、网格、Logo、图标和通用检查规则。
 - `references/brands/`：放品牌专属身份、Logo 选择、字体家族、语言路由和字体缺失处理；一次只读取当前品牌对应文件，联名场景除外。
-- `references/materials/<category>/`：放某一种物料或某一物料类别独有的尺寸、内容结构、工作流和验收规则；PPT 专属内容统一放在 `references/materials/ppt/`，白皮书专属页面与分页规则放在 `references/materials/whitepaper/`。
+- `references/materials/<category>/`：放某一种物料或某一物料类别独有的尺寸、内容结构、工作流和验收规则；PPT 专属内容统一放在 `references/materials/ppt/`，白皮书专属页面与分页规则放在 `references/materials/whitepaper/`，国内参展物料补充规范放在 `references/materials/exhibition/`。
 - `scripts/common/`：只放至少两类物料都会实际调用的可执行工具，不放抽象设想或仅供 PPT 使用的代码。
-- `scripts/<material>/`：放特定物料的生成、渲染和 QA 工具；当前 PPT 工具统一放在 `scripts/ppt/`。
+- `scripts/<material>/`：放特定物料的生成、渲染和 QA 工具；当前 PPT 工具统一放在 `scripts/ppt/`，国内参展物料 CMYK 生成/校验工具统一放在 `scripts/exhibition/`。
 - 判断不清时先看“谁会调用”：只有一个物料调用就归该物料；已经被至少两类物料调用，且接口与规则确实一致，才上移到 `common/`。
 
 ---
@@ -77,6 +78,8 @@ description: "明道云/Nocoly 市场部物料与国际化文档设计规范，�
 | 易拉宝 | 易拉宝、roll-up banner | `references/materials/print/print-rollup-banner.md` |
 | 展位背景板（KV） | 展位、背景板、KV、展会 | `references/materials/print/print-backdrop-kv.md` |
 | 展板 | 展板、论坛展板、签到展板 | `references/materials/print/print-exhibition-board.md` |
+| 国内参展标准套系 | 参展物料、展台贴面、互动桌牌、展示桌牌、楣板 | `references/materials/exhibition/design.md` |
+| 单面会刊广告与官方产品三折页 | 会刊广告、场刊广告、产品三折页 | `references/materials/exhibition/catalog.md` |
 
 ### 【社媒 & 数字图片】
 | 物料 | 触发词 | 文件 |

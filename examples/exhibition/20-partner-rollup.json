@@ -1,0 +1,11 @@
+{
+  "kind": "rollup",
+  "size": [
+    800,
+    2000
+  ],
+  "clamp": 100,
+  "series": "partner",
+  "show_qr": false,
+  "background": "navy"
+}

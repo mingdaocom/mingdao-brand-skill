@@ -1,0 +1,10 @@
+{
+  "kind": "advert",
+  "series": "product",
+  "size": [
+    210,
+    285
+  ],
+  "bleed": 3,
+  "background": "navy"
+}

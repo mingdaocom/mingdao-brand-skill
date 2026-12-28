@@ -14,3 +14,7 @@
 - **色彩模式**：CMYK，分辨率 72dpi（大尺寸喷绘）
 - **交付格式**：AI 矢量优先；含出血 3cm
 - 背景用品牌三色中的一色或纯白满版 + 网格化版式为主。AI 按内容和场合参考 `references/common/design-foundation.md` 1.1 节提出推荐和四色选项，等待用户确认后采用；不使用装饰性插图、渐变光效、连接线/节点插画——这类元素属于 `references/common/design-foundation.md` 0.1 节明确禁止的"为表达抽象概念而添加的装饰性视觉元素"。
+
+## 国内参展标准模板补充
+
+针对明道云国内线下参展（2 m 宽 × 2.3 / 2.4 / 3 m 高竖版产品喷绘背景墙，72 dpi、四边出血 30 mm）的固化版面参数与自动化脚本，见 [exhibition/design.md](../exhibition/design.md) 与 [exhibition/inputs.md](../exhibition/inputs.md)（放大组合标尺寸仅按对应参展版面模板固化，不改动 `references/common/logo.md`）。

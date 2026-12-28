@@ -14,3 +14,7 @@
 - **色彩模式**：CMYK，图像分辨率 300dpi
 - **交付格式**：PDF（印刷校正版）+ AI 源文件
 - **注意**：AI 图像导入后必须嵌入，并转换为 CMYK 配色，打样核对色差
+
+## 国内参展官方产品三折页与会刊广告补充
+
+展开 297 × 210 mm 的官方产品三折页原件复用及 A4 / 210×285 mm 单面会刊广告模板，见 [exhibition/catalog.md](../exhibition/catalog.md) 与 [exhibition/inputs.md](../exhibition/inputs.md)。
